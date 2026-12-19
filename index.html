@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seven Seas • Устриці та морепродукти • Kyiv Food Market</title>
+<meta name="description" content="Seven Seas — устричний бар і ресторан морепродуктів на 2 поверсі Kyiv Food Market, вул. Князів Острозьких, 8, Київ. Щодня 11:00–22:00.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+  :root{--pearl:#F8FAFC;--aqua:#2DD4BF;--gold:#FBBF24}
+  html{scroll-behavior:smooth;scroll-padding-top:96px}
+  body{font-family:'Plus Jakarta Sans','Inter',system-ui,sans-serif;color:var(--pearl);-webkit-font-smoothing:antialiased;background:linear-gradient(180deg,#040B14 0%,#071926 100%) fixed}
+
+  /* Ocean layers (transform/opacity only) */
+  .sea{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .caustic{position:absolute;border-radius:50%;will-change:transform;opacity:.5}
+  .c1{width:70vmax;height:70vmax;left:-25vmax;top:-20vmax;background:radial-gradient(circle,rgba(6,182,212,.28),transparent 68%);animation:d1 38s ease-in-out infinite alternate}
+  .c2{width:60vmax;height:60vmax;right:-22vmax;top:25vh;background:radial-gradient(circle,rgba(20,184,166,.22),transparent 68%);animation:d2 46s ease-in-out infinite alternate}
+  .c3{width:50vmax;height:50vmax;left:15vw;bottom:-25vmax;background:radial-gradient(circle,rgba(253,230,138,.14),transparent 68%);animation:d3 52s ease-in-out infinite alternate}
+  @keyframes d1{to{transform:translate3d(18vw,14vh,0) scale(1.15)}}
+  @keyframes d2{to{transform:translate3d(-20vw,-12vh,0) scale(.9)}}
+  @keyframes d3{to{transform:translate3d(14vw,-16vh,0) scale(1.2)}}
+  .bgwave{position:absolute;left:0;width:200%;opacity:.06;animation:slide 60s linear infinite;will-change:transform}
+  .bgwave.w2{animation-duration:90s;animation-direction:reverse}
+  @keyframes slide{to{transform:translate3d(-50%,0,0)}}
+  .topo{position:absolute;right:-8%;top:8%;width:min(620px,70vw);opacity:.05}
+
+  /* Bubbles */
+  .bubble{position:absolute;bottom:-20px;border-radius:50%;border:1px solid rgba(248,250,252,.35);background:radial-gradient(circle at 30% 30%,rgba(248,250,252,.25),rgba(45,212,191,.05));opacity:0;animation:rise var(--t) ease-in infinite var(--s);left:var(--x);width:var(--z);height:var(--z)}
+  @keyframes rise{0%{transform:translate3d(0,0,0);opacity:0}15%{opacity:.5}100%{transform:translate3d(var(--dx),-85vh,0);opacity:0}}
+
+  /* Glass */
+  .glass{position:relative;background:rgba(255,255,255,.03);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+  .card{border-radius:1.75rem;transition:transform .45s cubic-bezier(.2,.8,.2,1),background .4s ease}
+  .card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;opacity:0;transition:opacity .4s ease;
+    background:linear-gradient(110deg,transparent 35%,rgba(45,212,191,.9) 45%,rgba(248,250,252,.95) 50%,rgba(253,230,138,.7) 55%,transparent 65%) 130% 0/250% 100% no-repeat;
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+  @media (hover:hover){
+    .card:hover{transform:translate3d(0,-4px,0);background:rgba(255,255,255,.05)}
+    .card:hover::before{opacity:1;animation:shim 1.3s ease-out forwards}
+  }
+  @keyframes shim{to{background-position:-30% 0}}
+
+  .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.5rem;border-radius:9999px;font-weight:500;font-size:.95rem;transition:transform .3s ease,box-shadow .3s ease,background .3s ease,border-color .3s ease;cursor:pointer;white-space:nowrap}
+  .btn:hover{transform:translate3d(0,-1px,0)}
+  .btn-main{background:rgba(248,250,252,.88);color:#071926;box-shadow:inset 0 1px 0 #fff}
+  .btn-main:hover{background:#fff;box-shadow:0 0 28px rgba(45,212,191,.35)}
+  .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,.18)}
+  .btn-ghost:hover{border-color:rgba(45,212,191,.7);box-shadow:0 0 26px rgba(45,212,191,.28);background:rgba(255,255,255,.04)}
+  .ico{width:44px;height:44px;border-radius:9999px;display:grid;place-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:var(--aqua)}
+  .ico svg{width:20px;height:20px;stroke-width:1.5}
+  .muted{color:rgba(248,250,252,.62)}
+  .gold{color:var(--gold)}
+
+  /* Scroll reveal */
+  .js .rv{opacity:0;transform:translate3d(0,24px,0);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+  .js .rv.in{opacity:1;transform:none}
+
+  /* Wave divider */
+  .divider{position:relative;height:90px;overflow:hidden;margin-top:-20px}
+  .divider svg{position:absolute;bottom:0;left:0;width:200%;height:100%;animation:slide 28s linear infinite;will-change:transform}
+  .divider svg.b{animation-duration:42s;animation-direction:reverse;opacity:.6}
+
+  a:focus-visible,button:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
+  dialog{background:transparent;border:0;padding:0;max-width:none;color:inherit}
+  dialog::backdrop{background:rgba(3,6,12,.7);backdrop-filter:blur(6px)}
+  dialog[open]{animation:pop .3s ease}
+  @keyframes pop{from{opacity:0;transform:translate3d(0,12px,0) scale(.98)}to{opacity:1;transform:none}}
+  @media (max-width:640px){.glass{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}.bubble:nth-child(n+6){display:none}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body class="min-h-screen overflow-x-hidden">
+
+<div class="sea" aria-hidden="true">
+  <div class="caustic c1"></div><div class="caustic c2"></div><div class="caustic c3"></div>
+  <svg class="topo" viewBox="0 0 400 400" fill="none" stroke="#F8FAFC" stroke-width="1"><ellipse cx="200" cy="200" rx="190" ry="140" transform="rotate(-20 200 200)"/><ellipse cx="200" cy="200" rx="150" ry="105" transform="rotate(-20 200 200)"/><ellipse cx="210" cy="195" rx="110" ry="72" transform="rotate(-20 200 200)"/><ellipse cx="215" cy="190" rx="70" ry="42" transform="rotate(-20 200 200)"/><ellipse cx="220" cy="188" rx="32" ry="16" transform="rotate(-20 200 200)"/></svg>
+  <svg class="bgwave" style="bottom:12%" viewBox="0 0 2880 120" fill="none" stroke="#2DD4BF" stroke-width="2"><path d="M0 60Q180 10 360 60T720 60T1080 60T1440 60T1800 60T2160 60T2520 60T2880 60"/></svg>
+  <svg class="bgwave w2" style="bottom:4%" viewBox="0 0 2880 120" fill="none" stroke="#F8FAFC" stroke-width="2"><path d="M0 60Q180 110 360 60T720 60T1080 60T1440 60T1800 60T2160 60T2520 60T2880 60"/></svg>
+</div>
+
+<header class="fixed top-4 inset-x-4 z-40 mx-auto max-w-5xl">
+  <nav class="glass rounded-full flex items-center justify-between pl-6 pr-2 py-2" aria-label="Головна навігація">
+    <a href="#top" class="font-semibold tracking-[.2em] text-sm">SEVEN SEAS</a>
+    <ul class="hidden md:flex items-center gap-8 text-sm muted">
+      <li><a class="hover:text-white transition" href="#menu">Меню</a></li>
+      <li><a class="hover:text-white transition" href="#oysters">Устриці</a></li>
+      <li><a class="hover:text-white transition" href="#about">Про нас</a></li>
+      <li><a class="hover:text-white transition" href="#contacts">Контакти</a></li>
+    </ul>
+    <button class="btn btn-main !py-2.5 !px-5 text-sm" onclick="openDlg('reserve')">Забронювати стіл ↗</button>
+  </nav>
+</header>
+
+<main id="top" class="relative z-10">
+
+<section class="relative">
+  <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+    <span class="bubble" style="--x:8%;--z:8px;--t:14s;--s:0s;--dx:20px"></span>
+    <span class="bubble" style="--x:22%;--z:5px;--t:18s;--s:3s;--dx:-16px"></span>
+    <span class="bubble" style="--x:38%;--z:10px;--t:16s;--s:6s;--dx:24px"></span>
+    <span class="bubble" style="--x:55%;--z:6px;--t:20s;--s:1s;--dx:-22px"></span>
+    <span class="bubble" style="--x:68%;--z:9px;--t:15s;--s:8s;--dx:18px"></span>
+    <span class="bubble" style="--x:82%;--z:5px;--t:19s;--s:4s;--dx:-14px"></span>
+    <span class="bubble" style="--x:93%;--z:7px;--t:17s;--s:10s;--dx:12px"></span>
+  </div>
+  <div class="relative mx-auto max-w-5xl px-5 pt-40 pb-28 md:pt-52 md:pb-36">
+    <span class="rv glass inline-flex items-center gap-3 rounded-full px-4 py-2 text-xs muted">
+      <span class="relative flex h-2.5 w-2.5"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-300 opacity-70"></span><span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-teal-300 shadow-[0_0_10px_#2DD4BF]"></span></span>
+      Kyiv Food Market • 2 поверх • Свіжий улов щодня
+    </span>
+    <h1 class="rv mt-8 text-4xl sm:text-6xl md:text-7xl font-semibold leading-[1.05] tracking-tight max-w-4xl" style="--d:.1s">Свіжі устриці та морепродукти у серці Печерська.</h1>
+    <p class="rv mt-7 max-w-xl text-lg muted font-light leading-relaxed" style="--d:.2s">12 видів устриць, авторські плато на компанію та ідеальний келих ігристого — все це на другому поверсі Kyiv Food Market.</p>
+    <div class="rv mt-10 flex flex-wrap gap-3" style="--d:.3s">
+      <button class="btn btn-main" onclick="openDlg('reserve')">Замовити / Резерв ↗</button>
+      <a href="#menu" class="btn btn-ghost">Дивитись меню</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true">
+  <svg class="b" viewBox="0 0 2880 120" preserveAspectRatio="none"><path fill="rgba(45,212,191,.07)" d="M0 70Q180 110 360 70T720 70T1080 70T1440 70T1800 70T2160 70T2520 70T2880 70V120H0Z"/></svg>
+  <svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path fill="rgba(248,250,252,.05)" d="M0 60Q180 10 360 60T720 60T1080 60T1440 60T1800 60T2160 60T2520 60T2880 60V120H0Z"/></svg>
+</div>
+
+<section id="menu" class="mx-auto max-w-5xl px-5 py-16">
+  <h2 class="rv text-3xl md:text-4xl font-semibold tracking-tight">Наше меню</h2>
+  <p class="rv mt-3 muted font-light max-w-lg">Хіти, які гості замовляють знову і знову.</p>
+  <div class="mt-10 grid grid-cols-1 md:grid-cols-6 gap-4">
+    <article id="oysters" class="rv glass card p-8 md:col-span-4 md:row-span-2 flex flex-col justify-between min-h-[320px]">
+      <div>
+        <div class="ico"><i data-lucide="gem"></i></div>
+        <h3 class="mt-6 text-2xl md:text-3xl font-semibold">Свіжі устриці</h3>
+        <p class="mt-3 muted font-light max-w-md leading-relaxed">До 12 видів: Gillardeau №2, Ostra Regal, Raffinage №3, Cancale №2. Подаємо на льоду з лимоном і класичними соусами.</p>
+      </div>
+      <p class="mt-8 text-lg"><span class="gold font-semibold">від 49 грн</span><span class="muted"> / шт</span></p>
+    </article>
+    <article class="rv glass card p-7 md:col-span-2">
+      <div class="ico"><i data-lucide="utensils-crossed"></i></div>
+      <h3 class="mt-5 text-xl font-semibold">WOW SeaFood Platter</h3>
+      <p class="mt-2 text-sm muted font-light leading-relaxed">Великі плато на компанію: креветки, кальмари, восьминіг, мідії та риба гриль під секретним соусом шефа.</p>
+    </article>
+    <article class="rv glass card p-7 md:col-span-2">
+      <div class="ico"><i data-lucide="flame"></i></div>
+      <h3 class="mt-5 text-xl font-semibold">Марокканський восьминіг та лобстери</h3>
+      <p class="mt-2 text-sm muted font-light leading-relaxed">Фірмові страви на грилі з овочами та авторськими соусами.</p>
+    </article>
+    <article class="rv glass card p-7 md:col-span-3">
+      <div class="ico"><i data-lucide="fish"></i></div>
+      <h3 class="mt-5 text-xl font-semibold">Севіче та крудо</h3>
+      <p class="mt-2 text-sm muted font-light leading-relaxed">Лосось, сібас і гранде севіче з цитрусовими заправками.</p>
+    </article>
+    <article class="rv glass card p-7 md:col-span-3">
+      <div class="ico"><i data-lucide="soup"></i></div>
+      <h3 class="mt-5 text-xl font-semibold">Соте з мідій та пасти</h3>
+      <p class="mt-2 text-sm muted font-light leading-relaxed">Свіжі мідії у винному чи вершковому соусі, різотто з крабом.</p>
+    </article>
+    <article class="rv glass card p-7 md:col-span-6 flex flex-col sm:flex-row sm:items-center gap-5">
+      <div class="ico shrink-0"><i data-lucide="wine"></i></div>
+      <div>
+        <h3 class="text-xl font-semibold">Ігристе та винна карта</h3>
+        <p class="mt-1 text-sm muted font-light leading-relaxed">Franciacorta, Cava та сухі білі вина, підібрані до морепродуктів.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="about" class="mx-auto max-w-5xl px-5 py-16">
+  <h2 class="rv text-3xl md:text-4xl font-semibold tracking-tight">Чому обирають Seven Seas</h2>
+  <div class="mt-10 grid md:grid-cols-3 gap-4">
+    <article class="rv glass card p-8">
+      <div class="ico"><i data-lucide="truck"></i></div>
+      <h3 class="mt-6 text-xl font-semibold">Прямі поставки</h3>
+      <p class="mt-3 text-sm muted font-light leading-relaxed">Свіжі устриці та морепродукти високої якості — без посередників і зайвих днів у дорозі.</p>
+    </article>
+    <article class="rv glass card p-8">
+      <div class="ico"><i data-lucide="map-pin"></i></div>
+      <h3 class="mt-6 text-xl font-semibold">Атмосфера Kyiv Food Market</h3>
+      <p class="mt-3 text-sm muted font-light leading-relaxed">Зручна локація біля м. Арсенальна — для зустрічей з друзями або побачень.</p>
+    </article>
+    <article class="rv glass card p-8">
+      <div class="ico"><i data-lucide="shopping-bag"></i></div>
+      <h3 class="mt-6 text-xl font-semibold">Ідеально для компаній та з собою</h3>
+      <p class="mt-3 text-sm muted font-light leading-relaxed">Подача в залі або швидке пакування у форматі takeaway.</p>
+    </article>
+  </div>
+</section>
+
+<section class="mx-auto max-w-5xl px-5 py-16">
+  <h2 class="rv text-3xl md:text-4xl font-semibold tracking-tight">Відгуки гостей</h2>
+  <div class="mt-10 grid md:grid-cols-3 gap-4">
+    <figure class="rv glass card p-8">
+      <div class="gold tracking-widest" aria-label="5 з 5">★★★★★</div>
+      <blockquote class="mt-4 font-light leading-relaxed">«Устриці неймовірно свіжі — смак моря без жодних компромісів. Повернемося ще.»</blockquote>
+      <figcaption class="mt-5 text-sm muted">Гість Seven Seas</figcaption>
+    </figure>
+    <figure class="rv glass card p-8">
+      <div class="gold tracking-widest" aria-label="5 з 5">★★★★★</div>
+      <blockquote class="mt-4 font-light leading-relaxed">«Соте з морепродуктів — ніжне та ароматне. Плато на компанію закінчилося за хвилини.»</blockquote>
+      <figcaption class="mt-5 text-sm muted">Гість Seven Seas</figcaption>
+    </figure>
+    <figure class="rv glass card p-8">
+      <div class="gold tracking-widest" aria-label="5 з 5">★★★★★</div>
+      <blockquote class="mt-4 font-light leading-relaxed">«Уважний сервіс: допомогли обрати устриці та ігристе до них. Вечір вдався.»</blockquote>
+      <figcaption class="mt-5 text-sm muted">Гість Seven Seas</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="contacts" class="mx-auto max-w-5xl px-5 py-16">
+  <h2 class="rv text-3xl md:text-4xl font-semibold tracking-tight">Як нас знайти</h2>
+  <div class="mt-10 grid md:grid-cols-2 gap-4">
+    <div class="rv glass card p-8 flex flex-col gap-6">
+      <div class="flex gap-4"><div class="ico shrink-0"><i data-lucide="map-pin"></i></div>
+        <p class="leading-relaxed">вул. Князів Острозьких, 8<br><span class="muted font-light">2 поверх Kyiv Food Market, м. Арсенальна<br>Київ, 02000</span></p></div>
+      <div class="flex gap-4"><div class="ico shrink-0"><i data-lucide="clock"></i></div>
+        <p class="leading-relaxed">Щодня<br><span class="muted font-light">11:00–22:00</span></p></div>
+      <div class="flex gap-4"><div class="ico shrink-0"><i data-lucide="phone"></i></div>
+        <p class="leading-relaxed"><a href="tel:+380500134921" class="hover:text-teal-300 transition">+38 (050) 013-49-21</a><br><span class="muted font-light">Резерв і замовлення</span></p></div>
+      <div class="flex flex-wrap gap-3 pt-2">
+        <a href="tel:+380500134921" class="btn btn-main">Зателефонувати ↗</a>
+        <a href="https://www.instagram.com/sevenseas_kfm/" target="_blank" rel="noopener" class="btn btn-ghost"><i data-lucide="instagram" class="w-4 h-4"></i> @sevenseas_kfm ↗</a>
+      </div>
+    </div>
+    <div class="rv glass card overflow-hidden min-h-[360px] !p-0" style="--d:.1s">
+      <iframe title="Seven Seas на карті" class="w-full h-full min-h-[360px] border-0" style="filter:grayscale(.3) contrast(1.05)" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=50.4421291,30.5446104&hl=uk&z=17&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="relative z-10 mx-auto max-w-5xl px-5 pt-8 pb-12">
+  <div class="border-t border-white/10 pt-8 flex flex-col sm:flex-row gap-4 justify-between text-sm muted">
+    <p>© <span id="yr">2026</span> Seven Seas • Kyiv Food Market</p>
+    <div class="flex gap-6">
+      <a class="hover:text-white transition" href="https://www.instagram.com/sevenseas_kfm/" target="_blank" rel="noopener">Instagram</a>
+      <button class="hover:text-white transition" onclick="openDlg('privacy')">Політика конфіденційності</button>
+    </div>
+  </div>
+</footer>
+
+<dialog id="reserve" class="w-[92vw] max-w-md" aria-labelledby="rt">
+  <div class="glass rounded-[2rem] p-8 bg-[#071926]/85">
+    <div class="flex justify-between items-start">
+      <h2 id="rt" class="text-2xl font-semibold">Забронювати стіл</h2>
+      <button onclick="closeDlg('reserve')" class="muted hover:text-white" aria-label="Закрити"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+    <p class="mt-3 muted font-light leading-relaxed">Найшвидше — зателефонувати. Ми приймаємо резерви та замовлення щодня з 11:00 до 22:00.</p>
+    <div class="mt-6 flex flex-col gap-3">
+      <a href="tel:+380500134921" class="btn btn-main justify-center">+38 (050) 013-49-21 ↗</a>
+      <a href="https://www.instagram.com/sevenseas_kfm/" target="_blank" rel="noopener" class="btn btn-ghost justify-center">Написати в Instagram ↗</a>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="privacy" class="w-[92vw] max-w-lg" aria-labelledby="pt">
+  <div class="glass rounded-[2rem] p-8 bg-[#071926]/85 max-h-[80vh] overflow-y-auto">
+    <div class="flex justify-between items-start">
+      <h2 id="pt" class="text-2xl font-semibold">Політика конфіденційності</h2>
+      <button onclick="closeDlg('privacy')" class="muted hover:text-white" aria-label="Закрити"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+    <div class="mt-4 space-y-3 text-sm muted font-light leading-relaxed">
+      <p>Цей сайт не збирає й не зберігає особисті дані: на ньому немає форм реєстрації чи оплати.</p>
+      <p>Під час дзвінка для резерву ми використовуємо лише ім’я та номер телефону, які ви повідомляєте самі, — виключно для підтвердження бронювання.</p>
+      <p>Вбудована карта Google Maps і шрифти Google Fonts можуть передавати технічні дані вашого браузера цим сервісам згідно з їхніми політиками.</p>
+      <p>Запитання щодо даних: +38 (050) 013-49-21.</p>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  lucide.createIcons();
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  function openDlg(id){document.getElementById(id).showModal()}
+  function closeDlg(id){document.getElementById(id).close()}
+  document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+
+  // Scroll reveal with stagger among siblings
+  (function(){
+    const els=[...document.querySelectorAll('.rv')];
+    if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
+    els.forEach(el=>{
+      if(!el.style.getPropertyValue('--d')){
+        const sibs=[...el.parentElement.children].filter(c=>c.classList.contains('rv'));
+        el.style.setProperty('--d',(sibs.indexOf(el)*0.09)+'s');
+      }
+    });
+    const io=new IntersectionObserver(es=>es.forEach(en=>{
+      if(!en.isIntersecting)return;
+      const el=en.target;io.unobserve(el);el.classList.add('in');
+      // drop reveal styles afterwards so card hover transitions stay snappy
+      setTimeout(()=>el.classList.remove('rv','in'),1000+parseFloat(el.style.getPropertyValue('--d'))*1000);
+    }),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    els.forEach(e=>io.observe(e));
+  })();
+</script>
+</body>
+</html>
